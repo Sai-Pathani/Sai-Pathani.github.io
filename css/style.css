@@ -52,7 +52,7 @@ h1 { font-size: 2.4rem; font-weight: 800; }
 h2 { font-size: 1.6rem; margin-top: 3rem; padding-bottom: 0.3rem; border-bottom: 2px solid var(--line); }
 h3 { font-size: 1.15rem; }
 p { margin: 0 0 1rem; }
-img { max-width: 100%; }
+img { max-width: 100%; height: auto; }
 
 a {
   color: var(--green);
@@ -97,7 +97,7 @@ a:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
   border: 1px solid var(--line); border-radius: 4px; padding: 14px; background: var(--bg);
 }
 .project:hover, .project:focus-within { border-color: var(--green); }
-.project img { display: block; width: 100%; aspect-ratio: 5 / 3; object-fit: cover; border: 1px solid var(--line); }
+.project img { display: block; width: 100%; object-fit: contain; border: 1px solid var(--line); }
 .project h3 { font-size: 1.05rem; margin: 0.8rem 0 0.3rem; }
 .project p { font-size: 0.9rem; margin: 0 0 0.6rem; line-height: 1.35; }
 .project .spacer { flex: 1; }
@@ -148,3 +148,12 @@ a:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
   .site-header nav a:not(.site-title) { display: none; }
   .project { break-inside: avoid; }
 }
+
+/* Personal portfolio additions. */
+.skip-link { position: absolute; left: 1rem; top: -5rem; z-index: 10; padding: .6rem 1rem; background: white; }
+.skip-link:focus { top: .5rem; }
+.analysis-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.project-credit { color: var(--muted); font-size: .88rem; margin-top: -1.1rem; margin-bottom: 1.8rem; }
+.project-preview { display: block; align-self: start; }
+.project img { background: white; }
+@media (max-width: 560px) { .analysis-grid { grid-template-columns: 1fr; } }
